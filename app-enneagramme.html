@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ennéagramme — Test rapide</title>
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light only;
+      --c-navy: #101b76;
+      --c-gold: #e2c862;
+      --c-yellow: #ffb703;
+      --c-light: #e1e1e1;
+      --glass-bg: rgba(255, 255, 255, 0.10);
+      --glass-brd: rgba(255, 255, 255, 0.18);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1100px 520px at 12% -10%, rgba(226, 200, 98, 0.18), transparent),
+        radial-gradient(900px 480px at 110% 110%, rgba(255, 183, 3, 0.16), transparent),
+        linear-gradient(135deg, var(--c-navy) 0%, var(--c-navy) 100%);
+      color: #fff;
+    }
+
+    /* Animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp .6s ease-out forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .soft-fade {
+      animation: softFade .6s ease both;
+    }
+
+    @keyframes softFade {
+      from {
+        opacity: .0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pop {
+      animation: pop .5s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(.98);
+      }
+
+      60% {
+        transform: scale(1.015);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .shine {
+      background: linear-gradient(90deg, var(--c-gold), var(--c-yellow));
+      background-size: 200% 100%;
+      animation: shine 2.2s linear infinite;
+    }
+
+    @keyframes shine {
+      0% {
+        background-position: 0% 0;
+      }
+
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    .float-orbs>div {
+      animation: float 10s ease-in-out infinite alternate;
+    }
+
+    .float-orbs>div:nth-child(2) {
+      animation-duration: 12s;
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translate3d(-6px, -4px, 0);
+      }
+
+      100% {
+        transform: translate3d(6px, 4px, 0);
+      }
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-brd);
+    }
+
+    .btn {
+      position: relative;
+      transition: transform .18s ease, filter .25s ease, box-shadow .25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.02);
+      box-shadow: 0 18px 44px -16px rgba(226, 200, 98, 0.85);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.99);
+      filter: brightness(0.98);
+    }
+
+    .cta-spotlight {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-spotlight::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(50% 40% at 20% 10%, rgba(226, 200, 98, 0.22), transparent 60%),
+        radial-gradient(50% 40% at 80% 80%, rgba(255, 183, 3, 0.20), transparent 60%);
+      filter: blur(26px);
+      animation: float 9s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .brand-title {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      color: var(--c-gold);
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    :focus-visible {
+      outline: 2px solid rgba(226, 200, 98, 0.6);
+      outline-offset: 2px;
+    }
+
+    /* custom css */
+
+    #modalCard {
+      display: none !important;
+    }
+
+    #webinaire-enneagramme-link:hover {
+      transform: scale(1.1) !important;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen selection:bg-white/20 selection:text-white">
+  <div class="relative min-h-screen flex items-center justify-center p-4">
+    <!-- Decorative Orbs -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden float-orbs">
+      <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full"
+        style="background: rgba(226,200,98,0.18); filter: blur(56px);"></div>
+      <div class="absolute -bottom-24 -right-24 w-[28rem] h-[28rem] rounded-full"
+        style="background: rgba(255,183,3,0.14); filter: blur(64px);"></div>
+    </div>
+
+    <!-- App Card -->
+    <main class="relative w-full max-w-3xl glass rounded-3xl shadow-2xl p-6 sm:p-8 soft-fade">
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="grid grid-cols-3 gap-1">
+            <span class="w-3 h-3 rounded-full" style="background:#e2c862"></span>
+            <span class="w-3 h-3 rounded-full" style="background:#ffb703"></span>
+            <span class="w-3 h-3 rounded-full" style="background:#e1e1e1"></span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight brand-title">Votre centre d'intelligence</h1>
+        </div>
+        <div class="text-xs sm:text-sm" style="color:#e1e1e1">
+          Test rapide — 5 questions
+        </div>
+      </header>
+
+      <!-- Progress -->
+      <div class="mt-6">
+        <div class="flex items-center gap-2">
+          <div class="flex-1 h-2 rounded-full" style="background: rgba(255,255,255,0.12); overflow:hidden;">
+            <div id="progressBar" class="h-full rounded-full transition-all duration-300 shine" style="width: 0%;">
+            </div>
+          </div>
+          <div id="progressText" class="min-w-[72px] text-right text-sm" style="color:#e1e1e1">0/5</div>
+        </div>
+      </div>
+
+      <!-- Screens -->
+      <section id="screenContainer" class="mt-6 sm:mt-8">
+        <!-- Screen: Cover -->
+        <div id="screen-cover" class="fade-up">
+          <div class="text-center space-y-5 sm:space-y-6">
+            <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight" style="color:#fff">
+              Quel centre d'intelligence domine chez vous ?
+            </h2>
+            <p class="max-w-3xl mx-auto text-lg sm:text-xl font-medium" style="color:#e1e1e1">
+              Découvrez en 5 questions ce qui vous anime et influence vos interactions.
+            </p>
+
+            <div class="pt-2">
+              <button id="startBtn"
+                class="btn inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 pop"
+                style="background: var(--c-gold); color: var(--c-navy); box-shadow: 0 10px 28px -12px rgba(226,200,98,0.65);">
+                Commencer le test
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen: Question -->
+        <div id="screen-question" class="hidden">
+          <div class="space-y-5">
+            <div id="questionTag"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold soft-fade"
+              style="background: rgba(255,255,255,0.12); color:#e1e1e1">
+              <span class="w-2 h-2 rounded-full"
+                style="background: linear-gradient(90deg, var(--c-gold), var(--c-yellow));"></span>
+              Question
+            </div>
+
+            <h3 id="questionTitle" class="text-2xl sm:text-3xl font-extrabold leading-tight soft-fade"></h3>
+
+            <div id="answers" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4"></div>
+
+            <div class="flex items-center justify-between pt-2 soft-fade">
+              <button id="backBtn"
+                class="btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-white/90 disabled:opacity-40 disabled:cursor-not-allowed"
+                style="background: rgba(255,255,255,0.10);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+                Retour
+              </button>
+              <div class="text-sm" id="helperText" style="color:#e1e1e1">Choisissez une option</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen: Result -->
+        <div id="screen-result" class="hidden">
+          <div class="space-y-6">
+            <div class="text-center space-y-3 max-w-2xl mx-auto">
+              <div id="badgeResult"
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold soft-fade"
+                style="background: rgba(255,255,255,0.12); color:#e1e1e1">Résultat</div>
+              <!-- Titre compact + explication, avec centre en couleur et guillemets -->
+              <h3 id="resultTitle" class="text-sm sm:text-base leading-relaxed px-2 soft-fade"></h3>
+            </div>
+
+            <!-- Récap centré avec barres et pourcentages -->
+            <div class="flex flex-col gap-4 items-stretch max-w-3xl mx-auto">
+              <div class="glass rounded-2xl p-3 md:p-4 flex items-center gap-4 flex-1 md:max-w-xl text-xs mx-auto pop">
+                <div class="w-9 h-9 rounded-full flex items-center justify-center"
+                  style="background: rgba(255,255,255,0.12); color:#fff;">
+                  <svg id="resultIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"></svg>
+                </div>
+                <div class="min-w-[130px]">
+                  <div class="font-semibold text-white/90" id="resultShort">Centre dominant</div>
+                  <div class="text-[11px]" style="color:#e1e1e1">Votre énergie principale</div>
+                </div>
+                <div class="flex-1">
+                  <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-12 text-[11px]" style="color:#e1e1e1">Tête</span>
+                      <div class="flex-1 h-2 rounded-full" style="background: rgba(255,255,255,0.12); overflow:hidden;">
+                        <div id="barHead" class="h-full rounded-full transition-all duration-700"
+                          style="width: 0%; background: var(--c-gold);"></div>
+                      </div>
+                      <span id="pctHead" class="w-8 text-right text-[10px]" style="color:#e1e1e1">0%</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="w-12 text-[11px]" style="color:#e1e1e1">Cœur</span>
+                      <div class="flex-1 h-2 rounded-full" style="background: rgba(255,255,255,0.12); overflow:hidden;">
+                        <div id="barHeart" class="h-full rounded-full transition-all duration-700"
+                          style="width: 0%; background: var(--c-yellow);"></div>
+                      </div>
+                      <span id="pctHeart" class="w-8 text-right text-[10px]" style="color:#e1e1e1">0%</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="w-12 text-[11px]" style="color:#e1e1e1">Corps</span>
+                      <div class="flex-1 h-2 rounded-full" style="background: rgba(255,255,255,0.12); overflow:hidden;">
+                        <div id="barBody" class="h-full rounded-full transition-all duration-700"
+                          style="width: 0%; background: var(--c-light);"></div>
+                      </div>
+                      <span id="pctBody" class="w-8 text-right text-[10px]" style="color:#e1e1e1">0%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CTA agrandi, centré, dynamique -->
+              <div class="glass rounded-2xl p-6 md:p-8 flex flex-col gap-5 scale-[1.02] cta-spotlight"
+                style="box-shadow: inset 0 0 0 1px rgba(226,200,98,0.35), 0 28px 80px -24px rgba(226,200,98,0.65);">
+                <div class="space-y-3 w-full">
+                  <div class="text-lg sm:text-xl font-extrabold text-center" style="color:#fff">
+                    Vous avez aimé ce test ? Allez plus loin dans votre exploration avec l’<span
+                      style="color:#e2c862; font-style: italic;">Ennéagramme</span>
+                  </div>
+                  <p class="text-sm sm:text-base leading-relaxed text-center" style="color:#e1e1e1">
+                    Le webinaire sur l'Ennéagramme vous offre, en tant que thérapeute ou professionnel de
+                    l'accompagnement, une exploration qui va au-delà des simples traits de personnalité en plongeant au
+                    cœur des peurs, des désirs et des schémas qui façonnent la vie de vos clients et leurs relations.
+                  </p>
+                  <div class="mt-3 flex flex-col gap-2 items-center">
+                    <a href="https://www.formation.ecole-francilienne-hypnose.com/webinaire-enneagramme"
+                      id="webinaire-enneagramme-link" class="btn inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-extrabold shadow-lg hover:shadow-xl text-sm sm:text-base w-full sm:w-auto pop"
+                      style="background: var(--c-gold); color: var(--c-navy); box-shadow: 0 16px 40px -16px rgba(226,200,98,0.8);">
+                      Je m’inscris au webinaire
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </a>
+                    <!-- <button id="ctaBtn" class="btn inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-extrabold shadow-lg hover:shadow-xl text-sm sm:text-base w-full sm:w-auto pop"
+                      style="background: var(--c-gold); color: var(--c-navy); box-shadow: 0 16px 40px -16px rgba(226,200,98,0.8);">
+                      Je m’inscris au webinaire
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button> -->
+                    <button id="restartBtn"
+                      class="btn inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm w-full sm:w-auto"
+                      style="background: rgba(255,255,255,0.10); color:#fff;">
+                      Recommencer
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M20 12a8 8 0 1 1-8-8v3l4-4-4-4v3a10 10 0 1 0 10 10h-2Z" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer
+        class="mt-8 pt-6 border-t border-white/15 text-xs flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between"
+        style="color:#e1e1e1">
+        <div></div>
+        <div>Par vous, avec ❤️</div>
+      </footer>
+    </main>
+
+    <!-- Modal (CTA) -->
+    <div id="modal" class="fixed inset-0 hidden items-center justify-center p-4">
+      <div class="absolute inset-0" style="background: rgba(0,0,0,0.5)"></div>
+      <div class="relative w-full max-w-lg glass rounded-2xl p-6" id="modalCard"
+        style="transform: scale(.96); opacity: 0; transition: transform .25s ease, opacity .25s ease;">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div class="text-lg font-extrabold" style="color:#fff">Webinaire Ennéagramme</div>
+            <p class="mt-1" style="color:#e1e1e1">
+              Ceci est une démonstration. Le bouton ci-dessous peut ouvrir votre page d’inscription réelle.
+            </p>
+          </div>
+          <button id="closeModal" class="btn w-10 h-10 rounded-full flex items-center justify-center"
+            style="background: rgba(255,255,255,0.10); color:#fff;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="mt-4 space-y-3">
+          <label class="text-sm" style="color:#e1e1e1">Votre lien d’inscription (démo)</label>
+          <div class="flex gap-2">
+            <input id="signupUrl" type="url" placeholder="https://votre-lien-dinscription.com"
+              class="flex-1 px-4 py-2 rounded-lg placeholder-white/60 outline-none focus:ring-2"
+              style="background: rgba(255,255,255,0.10); color:#fff; border: 1px solid rgba(255,255,255,0.18);" />
+            <button id="openSignup" class="btn px-4 py-2 rounded-lg font-semibold"
+              style="background: var(--c-yellow); color: var(--c-navy);">
+              Ouvrir
+            </button>
+          </div>
+          <p class="text-xs" style="color:#e1e1e1">Astuce: remplacez ce lien par votre page d’inscription réelle.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 hidden">
+      <div class="rounded-full px-4 py-2 text-sm shadow-lg" style="background: rgba(255,255,255,0.10); color:#fff;">
+        Copié dans le presse-papiers !
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State
+    const questions = [
+      {
+        tag: "Tête",
+        title: "Face à un problème, votre premier réflexe est de :",
+        answers: [
+          { label: "Analyser la situation logiquement", center: "head", icon: "brain" },
+          { label: "Ressentir ce que ça provoque en vous", center: "heart", icon: "heart" },
+          { label: "Agir directement pour le résoudre", center: "body", icon: "muscle" },
+        ],
+      },
+      {
+        tag: "Cœur",
+        title: "Lors d'une discussion, qu'est-ce qui est le plus important pour vous ?",
+        answers: [
+          { label: "Avoir toutes les informations", center: "head", icon: "book" },
+          { label: "Créer une connexion émotionnelle", center: "heart", icon: "people" },
+          { label: "Que la discussion avance et qu'on passe à l'action", center: "body", icon: "arrow" },
+        ],
+      },
+      {
+        tag: "Corps",
+        title: "Quand vous êtes stressé, comment vous ressourcez-vous le mieux ?",
+        answers: [
+          { label: "En lisant ou en apprenant quelque chose de nouveau", center: "head", icon: "reading" },
+          { label: "En parlant à un ami proche", center: "heart", icon: "chat" },
+          { label: "En faisant une activité physique ou créative", center: "body", icon: "run" },
+        ],
+      },
+      {
+        tag: "Tête",
+        title: "Quand vous planifiez votre journée, vous misez surtout sur :",
+        answers: [
+          { label: "Une liste claire de priorités", center: "head", icon: "book" },
+          { label: "Les moments de lien et d'entraide", center: "heart", icon: "people" },
+          { label: "Ce qui vous met en mouvement", center: "body", icon: "run" },
+        ],
+      },
+      {
+        tag: "Corps",
+        title: "Quand une opportunité surgit à la dernière minute, vous avez tendance à :",
+        answers: [
+          { label: "Évaluer les risques et les informations disponibles", center: "head", icon: "brain" },
+          { label: "Voir l'impact sur les personnes concernées", center: "heart", icon: "heart" },
+          { label: "Dire oui et ajuster en cours de route", center: "body", icon: "arrow" },
+        ],
+      },
+    ];
+
+    const icons = {
+      brain: '<path d="M12 2a7 7 0 0 0-7 7v1a4 4 0 0 0-2 3.46V15a2 2 0 0 0 2 2h2v2a2 2 0 0 0 2 2h2v-5h1a7 7 0 1 0 0-14Z" fill="currentColor"/>',
+      heart: '<path d="M12 21s-7.5-4.35-10-8.5C.3 9.4 1.6 6.2 4.7 5.4A5.4 5.4 0 0 1 12 8.1a5.4 5.4 0 0 1 7.3-2.7c3.1.8 4.4 4 2.7 7.1C19.5 16.65 12 21 12 21Z" fill="currentColor"/>',
+      muscle: '<path d="M9 4a3 3 0 1 1 6 0v1h2a2 2 0 0 1 2 2v2h-3l-2 3v5h-2v-5L8 9H5V7a2 2 0 0 1 2-2h2V4Z" fill="currentColor"/>',
+      book: '<path d="M4 5a3 3 0 0 1 3-3h12v18H7a3 3 0 0 0-3 3V5Z" fill="currentColor"/>',
+      people: '<path d="M7 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm10 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20a5 5 0 0 1 10 0v1H2v-1Zm10 1c0-2.76 2.24-5 5-5s5 2.24 5 5v1H12v-1Z" fill="currentColor"/>',
+      arrow: '<path d="M5 12h12M11 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+      reading: '<path d="M3 5a2 2 0 0 1 2-2h7v18H5a2 2 0 0 1-2-2V5Zm16-2h-5v18h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z" fill="currentColor"/>',
+      chat: '<path d="M4 6a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H9l-5 4V6Z" fill="currentColor"/>',
+      run: '<path d="M13 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm-4 14l2-4-2-3 3-2 2 2 3 1v3h-2l-2-1-2 4H9Z" fill="currentColor"/>',
+    };
+
+    const cover = document.getElementById('screen-cover');
+    const quiz = document.getElementById('screen-question');
+    const result = document.getElementById('screen-result');
+
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+
+    const questionTag = document.getElementById('questionTag');
+    const questionTitle = document.getElementById('questionTitle');
+    const answersWrap = document.getElementById('answers');
+    const helperText = document.getElementById('helperText');
+
+    const resultTitle = document.getElementById('resultTitle');
+    const resultIcon = document.getElementById('resultIcon');
+    const resultShort = document.getElementById('resultShort');
+    const barHead = document.getElementById('barHead');
+    const barHeart = document.getElementById('barHeart');
+    const barBody = document.getElementById('barBody');
+    const pctHead = document.getElementById('pctHead');
+    const pctHeart = document.getElementById('pctHeart');
+    const pctBody = document.getElementById('pctBody');
+
+    const startBtn = document.getElementById('startBtn');
+    const backBtn = document.getElementById('backBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const ctaBtn = document.getElementById('ctaBtn');
+
+    const modal = document.getElementById('modal');
+    const modalCard = document.getElementById('modalCard');
+    const closeModal = document.getElementById('closeModal');
+    const openSignup = document.getElementById('openSignup');
+    const signupUrl = document.getElementById('signupUrl');
+
+    const toast = document.getElementById('toast');
+
+    let step = 0; // 0 cover, 1..N questions, N+1 result
+    let scores = { head: 0, heart: 0, body: 0 };
+    let picks = [];
+
+    function showScreen(target) {
+      cover.classList.add('hidden');
+      quiz.classList.add('hidden');
+      result.classList.add('hidden');
+      target.classList.remove('hidden');
+      target.classList.add('fade-up');
+      setTimeout(() => target.classList.remove('fade-up'), 700);
+    }
+
+    function updateProgress() {
+      const totalQ = questions.length;
+      const currentQ = Math.min(step, totalQ);
+      const percent = (currentQ / totalQ) * 100;
+      progressBar.style.width = percent + '%';
+      progressText.textContent = `${currentQ}/${totalQ}`;
+    }
+
+    const centerColor = {
+      head: 'var(--c-gold)',
+      heart: 'var(--c-yellow)',
+      body: 'var(--c-light)'
+    };
+
+    function renderQuestion() {
+      const qIndex = step - 1;
+      const q = questions[qIndex];
+      questionTag.textContent = q.tag;
+      questionTitle.textContent = q.title;
+
+      answersWrap.innerHTML = '';
+      q.answers.forEach((ans, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn group rounded-2xl p-4 sm:p-5 text-left glass hover:brightness-110 focus:outline-none soft-fade';
+        btn.setAttribute('aria-label', ans.label);
+        btn.style.animationDelay = `${0.02 + idx * 0.06}s`;
+        btn.dataset.center = ans.center;
+        btn.dataset.index = idx;
+
+        btn.innerHTML = `
+          <div class="flex flex-col h-full">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white"
+                   style="background: rgba(255,255,255,0.12);">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${icons[ans.icon]}</svg>
+              </div>
+              <div class="font-semibold leading-snug" style="color:#fff">${ans.label}</div>
+            </div>
+            <div class="mt-3 w-full h-1 rounded-full overflow-hidden" style="background: rgba(255,255,255,0.12);">
+              <div class="h-full w-0 group-hover:w-full transition-all duration-300" style="background:${centerColor[ans.center]}"></div>
+            </div>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          scores[ans.center] += 1;
+          picks[qIndex] = ans.center;
+
+          if (qIndex === questions.length - 1) {
+            step = questions.length + 1;
+            computeResult();
+            showScreen(result);
+            updateProgress();
+          } else {
+            step += 1;
+            renderQuestion();
+            updateProgress();
+          }
+        });
+        answersWrap.appendChild(btn);
+      });
+
+      backBtn.disabled = (qIndex === 0);
+      helperText.textContent = 'Choisissez une option';
+    }
+
+    function animateCount(el, to, duration = 650) {
+      const fromText = (el.textContent || '0').replace('%', '');
+      const from = parseInt(fromText, 10) || 0;
+      const start = performance.now();
+      function frame(t) {
+        const p = Math.min(1, (t - start) / duration);
+        const val = Math.round(from + (to - from) * p);
+        el.textContent = val + '%';
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function computeResult() {
+      const total = scores.head + scores.heart + scores.body;
+      const max = Math.max(scores.head, scores.heart, scores.body);
+      const leaders = [];
+      if (scores.head === max) leaders.push('Tête');
+      if (scores.heart === max) leaders.push('Cœur');
+      if (scores.body === max) leaders.push('Corps');
+
+      let center = '';
+      let text = '';
+      let icon = '';
+      let short = '';
+
+      if (leaders.length === 1) {
+        center = leaders[0];
+        short = `Dominant: ${center}`;
+        if (center === 'Tête') {
+          text = "Vous percevez le monde à travers l'analyse, l'information et la clarté d'esprit. C'est une force pour comprendre, anticiper et structurer.";
+          icon = icons.brain;
+        } else if (center === 'Cœur') {
+          text = "Vous percevez le monde à travers vos émotions et vos relations. C'est une force incroyable pour créer du lien, inspirer et ressentir finement.";
+          icon = icons.heart;
+        } else {
+          text = "Vous percevez le monde par l'action, le ressenti corporel et la présence. C'est une force pour décider, avancer et incarner.";
+          icon = icons.muscle;
+        }
+      } else if (leaders.length === 2) {
+        center = leaders.join(' + ');
+        short = `Mix: ${center}`;
+        text = "Vous naviguez avec un équilibre de forces complémentaires. Identifiez quand activer l’un ou l’autre pour gagner en clarté et impact.";
+        icon = icons.arrow;
+      } else {
+        center = "Tête + Cœur + Corps";
+        short = "Mix: Tête + Cœur + Corps";
+        text = "Vos trois centres semblent mobilisés. Explorez celui qui vous guide le plus souvent pour affiner votre compréhension et vos choix.";
+        icon = icons.people;
+      }
+
+      const centerColored = `<span style="color: var(--c-yellow);">&laquo; ${center} &raquo;</span>`;
+      resultTitle.innerHTML = `<span class="font-bold">Votre centre d'intelligence dominant est ${centerColored}</span> : ${text}`;
+      resultShort.textContent = short;
+      resultIcon.innerHTML = icon;
+
+      const pct = (n) => total === 0 ? 0 : Math.round((n / total) * 100);
+      const pHead = pct(scores.head), pHeart = pct(scores.heart), pBody = pct(scores.body);
+      barHead.style.width = pHead + '%';
+      barHeart.style.width = pHeart + '%';
+      barBody.style.width = pBody + '%';
+      animateCount(pctHead, pHead, 700);
+      animateCount(pctHeart, pHeart, 700);
+      animateCount(pctBody, pBody, 700);
+    }
+
+    function resetAll() {
+      step = 0;
+      scores = { head: 0, heart: 0, body: 0 };
+      picks = [];
+      updateProgress();
+      showScreen(cover);
+    }
+
+    function showToast(msg = 'Copié dans le presse-papiers !') {
+      toast.textContent = '';
+      toast.innerHTML = `<div class="rounded-full px-4 py-2 text-sm shadow-lg" style="background: rgba(255,255,255,0.10); color:#fff;">${msg}</div>`;
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.add('hidden'), 1600);
+    }
+
+    // Events
+    document.getElementById('startBtn').addEventListener('click', () => {
+      step = 1;
+      renderQuestion();
+      updateProgress();
+      showScreen(quiz);
+    });
+
+    backBtn.addEventListener('click', () => {
+      if (step <= 1) return;
+      const prevIndex = step - 2;
+      const prevPick = picks[prevIndex];
+      if (prevPick) {
+        scores[prevPick] = Math.max(0, scores[prevPick] - 1);
+        picks[prevIndex] = undefined;
+      }
+      step -= 1;
+      renderQuestion();
+      updateProgress();
+    });
+
+    restartBtn?.addEventListener('click', resetAll);
+
+    ctaBtn?.addEventListener('click', () => {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        modalCard.style.transform = 'scale(1)';
+        modalCard.style.opacity = '1';
+      });
+    });
+
+    closeModal?.addEventListener('click', () => {
+      modalCard.style.transform = 'scale(.96)';
+      modalCard.style.opacity = '0';
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 220);
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modalCard.style.transform = 'scale(.96)';
+        modalCard.style.opacity = '0';
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }, 220);
+      }
+    });
+
+    openSignup.addEventListener('click', () => {
+      const link = signupUrl.value.trim();
+      if (link && /^https?:\/\//i.test(link)) {
+        window.open(link, '_blank', 'noopener');
+      } else {
+        showToast('Ajoutez un lien valide pour ouvrir la page.');
+      }
+    });
+
+    // Init
+    updateProgress();
+    showScreen(cover);
+  </script>
+  <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'97f85a3070de73ed',t:'MTc1Nzk0MTcwMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
